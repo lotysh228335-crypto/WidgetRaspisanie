@@ -1,43 +1,31 @@
 
-name: Build Android Widget APK
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+}
 
-on:
-  workflow_dispatch:
-  push:
-    paths:
-      - 'WidgetRaspisanie_source.zip'
-      - '.github/workflows/build-apk.yml'
+android {
+    namespace = "kz.kkat.widget"
+    compileSdk = 35
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+    defaultConfig {
+        applicationId = "kz.kkat.widget"
+        minSdk = 26
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0"
+    }
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
 
-      - name: Unpack project
-        run: unzip WidgetRaspisanie_source.zip
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
-
-      - name: Build APK
-        run: gradle -p WidgetRaspisanie assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: WidgetRaspisanie-APK
-          path: WidgetRaspisanie/app/build/outputs/apk/debug/app-debug.apk
+dependencies {
+    implementation("org.jsoup:jsoup:1.18.3")
+}
